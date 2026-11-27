@@ -1,0 +1,274 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Karttunen's radical-quotient conjecture for two divisor sums},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={A401714 and A401715; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Karttunen's radical-quotient conjecture for two divisor sums}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{27 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the Formula sections of OEIS A401714 (version 12) and A401715
+(version 13) \cite{a401714,a401715}, Antti Karttunen conjectured that if
+$n/\operatorname{rad}(n)$ is smaller than the least prime not dividing $n$,
+then the unitary and squarefree divisor sums together are at least $2n$.
+We prove the implication for all positive integers, with equality exactly at
+$n=1,4,24$ under its hypothesis. At fixed radical quotient $m$ the normalized
+sum is uniquely minimized by including exactly the primes forced by the
+hypothesis, and its minimum has sharp lower asymptotic scale
+$\log m/\log\log m$. A separate bound for odd integers with at most one
+prime of exponent one answers the question in OEIS A388986 about A228058.
+\end{abstract}
+
+\section{The implication}
+For $n\ge 1$ let $U(n)$ be the sum of divisors $d$ with $\gcd(d,n/d)=1$,
+and let $S(n)$ be the sum of squarefree divisors of $n$. Both sums include
+$1$. Write $m=n/\operatorname{rad}(n)$, where $\operatorname{rad}(n)$ is the
+product of the distinct prime divisors of $n$, and let $q(n)$ be the least
+prime not dividing $n$. Karttunen's conjecture is the inequality between
+indicator functions in the Formula sections of A401714 and A401715
+\cite{a401714,a401715}.
+
+\begin{theorem}\label{thm:main}
+If $n\ge 1$ and $m<q(n)$, then $U(n)+S(n)\ge 2n$.
+Equality holds if and only if $n\in\{1,4,24\}$.
+\end{theorem}
+
+\subsection*{Reduction to a fixed radical quotient}
+Write $P(x)=\prod_{p\le x}(1+1/p)$, with products indexed by primes, and
+let $v_p$ denote the exponent of $p$ in an integer. The condition $m<q(n)$
+holds exactly when every prime up to $m$ divides $n$. In a unitary divisor
+each prime-power factor $p^{v_p(n)}$ is either taken whole or omitted;
+in a squarefree divisor only $p$ or $1$ can be taken. Thus
+\begin{equation}\label{eq:products}
+\frac{U(n)}n=\prod_{p\mid n}(1+p^{-v_p(n)}),\qquad
+\frac{S(n)}n=\frac1m\prod_{p\mid n}(1+1/p).
+\end{equation}
+For each $p\mid n$, $v_p(n)=1+v_p(m)$. At fixed $m$, any prime beyond
+the mandatory primes $p\le m$ increases both products strictly. The integer
+$n_m=m\prod_{p\le m}p$ has radical quotient $m$, since all prime divisors
+of $m$ are among the mandatory primes. Hence $n_m$ is the unique minimizer
+among the integers satisfying the hypothesis with that quotient, and the
+minimum is
+\begin{equation}\label{eq:min}
+B(m)=\prod_{p\le m}(1+p^{-1-v_p(m)})+\frac{P(m)}m.
+\end{equation}
+For $m=1$ the empty products give $B(1)=2$ and $n_1=1$.
+
+\subsection*{Large quotients}
+Let $D=\prod_{p\mid m}(1+1/p)$ and let $k$ be the number of distinct
+prime divisors of $m$. Dropping the factors from $p\mid m$ gives a lower
+bound $P(m)/D$ for the first term in \eqref{eq:min}. We show that
+$P(m)/D\ge 2$ when $m\ge 1000$.
+
+If $k\le 9$, the product $D$ is at most $P(23)$: the factors decrease
+with the primes, and there are nine primes up to $23$. The exact product
+comparison $2P(23)\le P(1000)$ is included in the calculation below.
+Monotonicity of $P$ gives the claim in this case.
+
+Suppose $k\ge 10$. If $p_1<\cdots<p_r$ are the odd prime divisors of $m$,
+then $p_j\ge 2j+1$ and
+\[
+  (1+1/p_j)^2\le (1+1/(2j+1))^2\le (j+1)/j.
+\]
+The bounds telescope on multiplication. If $2\mid m$, then $r=k-1$
+and the factor at $2$ gives $D^2\le (9/4)k$; otherwise
+$D^2\le k+1\le (9/4)k$. On the other hand, the product of the first ten
+primes is $6469693230>3^{20}$, and all later primes are at least $31>3^3$.
+The product of the $k$ prime divisors of $m$ therefore exceeds $3^{3k-10}$
+and divides $m$. Since $\log 3>1$ and $(3k-10)^2>36k$ for $k\ge 10$,
+it follows that $\log m>6\sqrt{k}\ge 4D$.
+
+To compare $\log m$ with $P(m)$, write each $a\le m$ uniquely as
+$a=b^2c$ with $c$ squarefree. Every such $c$ divides $\prod_{p\le m}p$.
+Extending the sum to all pairs with $1\le b\le m$ and $c$ a divisor of this
+prime product gives
+\[
+ \log m\le \sum_{a=1}^m\frac1a
+ \le P(m)\sum_{b=1}^m\frac1{b^2}<2P(m).
+\]
+The first bound follows by integrating $1/x$, and the last follows from
+$1/b^2<1/(b(b-1))$ for $b\ge 2$ and telescoping. Thus $P(m)>2D$ for
+$k\ge 10$. This finishes the large-quotient bound; the positive term
+$P(m)/m$ in \eqref{eq:min} gives $B(m)>2$ throughout $m\ge 1000$.
+
+\subsection*{Exact finite calculation}
+The calculation uses the list of primes up to $1000$ (trial division up
+to the square root suffices). This pseudocode uses exact rational division;
+\texttt{//} denotes integer division.
+\begin{verbatim}
+P = 1
+for m = 1, ..., 1000:
+    if m is prime: P = P * (1 + 1/m)
+    if m == 23: P23 = P
+    if m < 1000:
+        A = 1
+        for prime p <= m:
+            t = m; Q = p
+            while p divides t: t = t // p; Q = Q * p
+            A = A * (1 + 1/Q)
+        check A + P/m == 2 if m in {1, 2, 4}, and > 2 otherwise
+check P >= 2 * P23
+\end{verbatim}
+The companion \texttt{verify.py} checks the same finite inequalities by
+integer cross-multiplication. They concern quotients, not a bound on $n$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The reduction gives $(U(n)+S(n))/n\ge B(m)$. The large-quotient bound
+and the finite calculation give $B(m)\ge 2$, with equality precisely for
+$m=1,2,4$. Their unique minimizers are $n_1=1$, $n_2=4$ and $n_4=24$.
+\end{proof}
+
+The least counterexample to the converse is $n=240=2^4\cdot 3\cdot5$:
+the quotient is $8$ and $q(240)=7$, while $U(240)+S(240)=408+72=480$.
+The Crossrefs sections of both entries record this first disagreement.
+The companion calculation checks agreement for $1\le n<240$ by enumerating
+divisors and testing the two indicators directly.
+
+\section{Sharp lower growth at fixed quotient}
+\begin{theorem}\label{thm:growth}
+For the minimum $B(m)$ in \eqref{eq:min},
+\[
+ \liminf_{m\to\infty}\frac{B(m)\log\log m}{\log m}=1.
+\]
+\end{theorem}
+\begin{proof}
+Mertens' product theorem \cite[Theorem 7, (3.25)--(3.26)]{rs} gives
+$P(x)\sim C\log x$ with $C=e^\gamma/\zeta(2)$: multiply
+$\prod_{p\le x}(1-1/p)^{-1}$ by $\prod_{p\le x}(1-1/p^2)$.
+Set $y=\log m$ for $m>e$. There are at most $\log m/\log y$ distinct
+prime divisors of $m$ exceeding $y$, since their product divides $m$.
+Thus, with $D=\prod_{p\mid m}(1+1/p)$,
+\[
+ D\le P(y)\exp\bigl(\log m/(y\log y)\bigr)
+   = P(\log m)\exp(1/\log\log m).
+\]
+Dropping factors indexed by $p\mid m$ in the first term of \eqref{eq:min}
+gives $B(m)\ge P(m)/D$. The product asymptotic now gives the lower limit
+at least $1$.
+
+For sharpness, let $x\to\infty$ through integers, put
+$a=\lceil 2\log x\rceil$ and $m_x=(\prod_{p\le x}p)^a$. For $x\ge2$ we
+have $m_x>x$ and $\log m_x\le a x\log x$. In particular
+$\log\log m_x\le \log x+O(\log\log x)$. The first term of
+\eqref{eq:min} at $m_x$ equals
+\[
+ \frac{P(m_x)}{P(x)}\prod_{p\le x}(1+p^{-a-1}).
+\]
+The last product tends to $1$: its logarithm is at most
+$\sum_{j\ge2}j^{-a-1}\le 2^{-a-1}+2^{-a}/a$. The contribution of
+$P(m_x)/m_x$ after multiplication by $\log\log m_x/\log m_x$ tends to
+zero. The same product asymptotic and the upper bound on $\log\log m_x$
+therefore give an upper limit at most $1$ along this sequence. Together
+with the lower limit already proved, this establishes sharpness.
+\end{proof}
+
+\section{Related OEIS questions}
+Since $m\mid n$ and $q(n)$ is prime and does not divide $n$, $m$ cannot
+equal $q(n)$. Thus Theorem~\ref{thm:main} gives the proper containments
+$\mathrm{A393981}\subsetneq\mathrm{A389215}$ and
+$\mathrm{A388986}\subsetneq\mathrm{A393869}$, viewing sequences as sets.
+The pair $240,270$ was already recorded in A389216 in September 2025 and
+used in the November 2026 correction to the reverse containment in
+A388986 \cite{siblings,odd}. For $270=2\cdot3^3\cdot5$, one has $m=9$,
+$q=7$ and $U+S=504+72>540$.
+
+Karttunen's September 2025 conjecture
+$\mathrm{A363082}\subseteq\mathrm{A389216}$ \cite{siblings} contains all
+the nontrivial cases of Theorem~\ref{thm:main}. For squarefree $n$ the two
+sums both equal the ordinary divisor sum $\sigma(n)$. For odd prime powers
+$p^a$ with $a\ge2$, $m=p^{a-1}\ge3$ but $q=2$; among $2^a$ with $a\ge2$
+only $4$ has $m<q=3$, and $U(4)+S(4)=8$. The remaining admissible
+integers are precisely A363082. The theorem settles the containment and gives
+$\mathrm{A325977}(n)\ge0$ on A363082 with equality only at $24$:
+among $1,4,24$, only $24$ is nonsquarefree and not a prime power.
+
+\begin{proposition}\label{prop:odd}
+If $n$ is odd and nonsquarefree, and at most one prime has exponent one
+in $n$, then $U(n)+S(n)<2n$.
+\end{proposition}
+\begin{proof}
+For primes of exponent at least two, the factors in $U(n)/n$ have product
+at most $\prod_{q>2}(1+q^{-2})=12/\pi^2<11/9$, by Euler's products for
+$\zeta(2)$ and $\zeta(4)$. In $S(n)/n$ the factors are $(q+1)/q^{v_q(n)}$.
+For repeated primes each is less than one and there is at least one.
+If the exponent-one prime is absent or at least $5$, its factor in
+each sum is at most $6/5$ (or is absent), and the product of the repeated
+prime factors in $S(n)/n$ is at most $4/9$. Then the sum is strictly
+less than $(6/5)(11/9+4/9)=2$. If the exponent-one prime is $3$, a
+repeated prime is at least $5$, so the corresponding bound is
+$(4/3)(11/9+6/25)<2$.
+\end{proof}
+
+Every term of A228058 has this exponent pattern, so
+$\mathrm{A228058}\subseteq\mathrm{A388986}$, answering the question in
+A388986 \cite{odd}. For a term that is also nondeficient, the sum of the
+non-unitary and non-squarefree divisor sums is $2\sigma(n)-U(n)-S(n)>2n$
+because $\sigma(n)\ge 2n$. Hence $\mathrm{A386427}\subseteq\mathrm{A389219}$.
+The unrestricted zero set of A325977 is not determined by these bounds.
+
+\paragraph{Lean and written proof coverage.}
+The Lean declaration \texttt{KarttunenA401714.result} in the
+\href{https://github.com/the-omega-institute/trureturing/blob/40ae81c09797bef5d9be159508ca5f85dae9f958/D5/S3/Arith/Divisors/KarttunenA401714.lean}{pinned Lean source}
+proves the non-strict implication of Theorem~\ref{thm:main} for all $n\ge 1$.
+\begin{itemize}
+\item \raggedright In \href{https://github.com/the-omega-institute/trureturing/blob/40ae81c09797bef5d9be159508ca5f85dae9f958/D5/S3/Arith/Divisors/UnitaryProductBridge.lean}{\texttt{UnitaryProductBridge.lean}}:
+\texttt{mandatory\_product\_lower} gives the product bound.
+The theorem \texttt{unitary\_squarefree\_ge\_twice\_of\_support}
+gives the non-strict inequality under mandatory prime support.
+\item In \href{https://github.com/the-omega-institute/trureturing/blob/40ae81c09797bef5d9be159508ca5f85dae9f958/D5/S3/Arith/Divisors/PrimeReciprocalProduct.lean}{\texttt{PrimeReciprocalProduct.lean}},
+\texttt{missing\_support\_\allowbreak product\_ge\_two} gives the reciprocal
+product bound for $m\ge1000$.
+\item In \href{https://github.com/the-omega-institute/trureturing/blob/40ae81c09797bef5d9be159508ca5f85dae9f958/D5/S3/Arith/EulerFormDivisorSum.lean}{\texttt{EulerFormDivisorSum.lean}},
+\texttt{squarefreeSum\_eq\_product} gives the squarefree divisor sum product identity.
+\end{itemize}
+The unique minimizer,
+sharp lower growth and odd-integer bound use written proofs. The equality
+classification and least converse counterexample use the written product
+argument and the specified finite checks.
+
+\begin{thebibliography}{9}
+\bibitem{a401714} A. Karttunen, OEIS A401714, 6 November 2026,
+Formula and Crossrefs sections, version \#12 (7 November 2026).
+\href{https://oeis.org/A401714}{Entry} and
+\href{https://github.com/oeis/oeisdata/blob/24e9613f999e4d1e98e6d8a4c2b6ae0124d79ed8/seq/A401/A401714.seq}{versioned text}.
+\bibitem{a401715} A. Karttunen, OEIS A401715, 6 November 2026,
+Formula and Crossrefs sections, version \#13 (7 November 2026).
+\href{https://oeis.org/A401715}{Entry} and
+\href{https://github.com/oeis/oeisdata/blob/24e9613f999e4d1e98e6d8a4c2b6ae0124d79ed8/seq/A401/A401715.seq}{versioned text}.
+\bibitem{rs} J. B. Rosser and L. Schoenfeld, Approximate formulas for some
+functions of prime numbers, \emph{Illinois J. Math.} \textbf{6} (1962),
+64--94, Theorem 7, (3.25)--(3.26).
+\href{https://doi.org/10.1215/ijm/1255631807}{doi:10.1215/ijm/1255631807}.
+\bibitem{siblings} OEIS \href{https://oeis.org/A363082}{A363082} (Michael De Vlieger;
+conjecture in the Comments by A. Karttunen on 30 September 2025, v53),
+and A. Karttunen's \href{https://oeis.org/A389216}{A389216} (v10, same date,
+Comments) and \href{https://oeis.org/A325977}{A325977} (v46, Comments).
+\bibitem{odd} A. Karttunen, OEIS \href{https://oeis.org/A388986}{A388986},
+Comments section (v44), the question on T. D. Noe's \href{https://oeis.org/A228058}{A228058}
+(see the Name section there) and the conditional inclusion in
+\href{https://oeis.org/A389219}{A389219}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

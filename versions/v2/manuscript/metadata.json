@@ -1,0 +1,15 @@
+{
+  "id": "oeis-a401714-unitary-squarefree-divisor-sum",
+  "revision": 2,
+  "problem_ids": ["oeis-a401714-unitary-squarefree-divisor-sum"],
+  "topic": "Karttunen's implication between the indicator functions A401714 and A401715",
+  "title": "Karttunen's radical-quotient conjecture for two divisor sums",
+  "creators": [
+    {"name": "Haobo Ma", "affiliation": "ChronoAI Pte Ltd, Singapore"},
+    {"name": "Wenlin Zhang", "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"}
+  ],
+  "abstract": "In the Formula sections of OEIS A401714 (version 12) and A401715 (version 13), Antti Karttunen conjectured that if n/rad(n) is smaller than the least prime not dividing n, then the unitary and squarefree divisor sums together are at least 2n. We prove the implication for all positive integers, with equality exactly at n = 1, 4, 24 under its hypothesis. At fixed radical quotient m the normalized sum is uniquely minimized by including exactly the primes forced by the hypothesis, and its minimum has sharp lower asymptotic scale log m/log log m. A separate bound for odd integers with at most one prime of exponent one answers the question in OEIS A388986 about A228058.",
+  "summary": "The Lean declaration KarttunenA401714.result proves the non-strict implication for every positive integer. Written proofs give the unique minimizer, the sharp lower asymptotic, and the strict inequality for the stated odd integers. The finite checks cover equality at small quotients and the least counterexample to the converse, n = 240.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/40ae81c09797bef5d9be159508ca5f85dae9f958/D5/S3/Arith/Divisors/KarttunenA401714.lean"
+}
