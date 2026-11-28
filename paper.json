@@ -31,6 +31,7 @@
     "concept_doi": "10.5281/zenodo.24595212",
     "current_version": 2,
     "doi": "10.5281/zenodo.24595213",
+    "kind": "note",
     "lean_source": {
       "revision": "40ae81c09797bef5d9be159508ca5f85dae9f958",
       "url": "https://github.com/the-omega-institute/trureturing/blob/40ae81c09797bef5d9be159508ca5f85dae9f958/D5/S3/Arith/Divisors/KarttunenA401714.lean"
@@ -55,10 +56,12 @@
     "title": "Karttunen's radical-quotient conjecture for two divisor sums",
     "versions": [
       {
+        "changelog": null,
         "previous_version": null,
         "published_on": "2026-11-27T16:20:33.422149034Z",
         "revision": "2",
-        "version": 2
+        "version": 2,
+        "version_label": null
       }
     ],
     "work": "oeis-a401714-unitary-squarefree-divisor-sum"
